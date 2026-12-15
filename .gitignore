@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Java
+*.class
+target/
+build/
+out/
+bin/
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.iml
+
+# OS and sync files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Local secrets and settings
+.env
+.claude/settings.local.json

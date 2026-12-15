@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cipher Quest Plan</title>
+<meta name="claude:search" content="A project plan for a three-person university cryptography group project: a secret-agent game built on hand-written DES, RSA and MD5. It summarises the five required stages, game features and marking, then splits the work fairly between three members with a balance chart, a four-week timeline and suggested function interfaces. Looks like a route map of five coloured stations, one colour per member.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a planning document three students read and split up
+   IDEA a mission route map: the message travels five stations, each painted in its owner's colour
+   PICTURE the five-stage route with the packet and the game-shell rail beneath it
+   COLOUR white ground, black ink; vermilion, cobalt and yellow mark Members 1, 2 and 3
+   TYPE Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT title and key figures across the top, route full width under them; below 900px the route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3eeea);--mute:light-dark(#555555,#b4aba5);--line:light-dark(#e2e0dd,#332a26);--panel:light-dark(#f4f3f1,#1c1512);--m1:#ff4a1c;--m2:#2b50ff;--m3:#ffd400;--on1:#111111;--on2:#ffffff;--on3:#111111}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.stop,.when{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(34px,5vw,52px);margin:0 0 14px;text-wrap:balance;max-width:16em}
+h2{font-size:26px;margin:0 0 6px;text-wrap:balance}
+h3{font-size:17px;margin:0}
+p{margin:0 0 10px}
+small,.sm{font-size:14px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lead{font-size:17px;max-width:40em;margin:0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.fg{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.fg .big{font-size:26px;display:block;white-space:nowrap}
+.fg span{font-size:14px;color:var(--mute)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:10px 14px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.route::before{content:"";position:absolute;left:0;right:0;top:25px;height:6px;background:var(--ink)}
+.st{display:flex;flex-direction:column;gap:12px}
+.stop{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;background:var(--bg);border:6px solid var(--ink);display:grid;place-items:center;font-size:26px}
+.card{flex:1;background:var(--c);color:var(--on);padding:16px;border-radius:6px;display:flex;flex-direction:column;gap:6px}
+.card p{font-size:14px;margin:0}
+.card .alg{font-size:14px;font-weight:700}
+.card .ch{border-top:1px solid color-mix(in srgb,var(--on) 35%,transparent);padding-top:8px;margin-top:auto}
+.card .own{font-weight:700;font-size:14px}
+.m1{--c:var(--m1);--on:var(--on1)}
+.m2{--c:var(--m2);--on:var(--on2)}
+.m3{--c:var(--m3);--on:var(--on3)}
+.rails{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.packet{grid-column:2/6;border:3px solid var(--ink);border-radius:6px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.pk{background:var(--c);color:var(--on);padding:4px 10px;border-radius:4px;white-space:nowrap}
+.shell{grid-column:1/-1;border:3px solid var(--m2);border-radius:6px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+.chip{background:var(--c);color:var(--on);padding:4px 10px;border-radius:4px;font-weight:700;font-size:14px;white-space:nowrap}
+@media(max-width:899px){
+.route{grid-template-columns:minmax(0,1fr)}
+.route::before{left:25px;right:auto;top:0;bottom:0;width:6px;height:auto}
+.st{flex-direction:row;align-items:flex-start}
+.stop{flex:none}
+.rails{grid-template-columns:minmax(0,1fr)}
+.packet,.shell{grid-column:auto}
+.top .wrap{grid-template-columns:minmax(0,1fr)}
+}
+.sec{border-top:1px solid var(--line)}
+.sec>.wrap>p.intro{max-width:44em;color:var(--mute);margin-bottom:22px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:0 0 24px;padding:0;list-style:none}
+.rules li{padding-left:18px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.ft{background:var(--panel);border-radius:6px;padding:16px}
+.ft h3{margin-bottom:4px}
+.ft p{font-size:15px;margin:0 0 8px}
+.ft .who{display:flex;flex-wrap:wrap;gap:6px}
+.bal{display:grid;gap:10px;margin:8px 0 6px}
+.br{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2.5em;gap:12px;align-items:center}
+.br b{white-space:nowrap}
+.bar{display:flex;height:40px;border-radius:4px;overflow:hidden}
+.bar span{display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden}
+.bar .a{background:var(--c);color:var(--on)}
+.bar .o{background:color-mix(in srgb,var(--c) 28%,var(--bg));color:var(--ink)}
+.tot{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:26px;text-align:right}
+.cap{font-size:14px;color:var(--mute);margin-bottom:28px}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mc{border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.mh{background:var(--c);color:var(--on);padding:16px}
+.mh .big{font-size:26px;display:block}
+.mh p{font-size:14px;margin:4px 0 0}
+.mb{padding:16px}
+.mb h3{font-size:14px;color:var(--mute);font-weight:600;margin:0 0 6px}
+.mb ul{margin:0 0 16px;padding-left:18px;font-size:15px}
+.mb li{margin-bottom:4px}
+.together{margin-top:14px;background:var(--panel);border-radius:6px;padding:16px 20px}
+.together ul{margin:6px 0 0;padding-left:18px;columns:2;column-gap:32px;font-size:15px}
+.together li{break-inside:avoid;margin-bottom:6px}
+@media(max-width:959px){.mem{grid-template-columns:minmax(0,1fr)}.together ul{columns:1}}
+.tl{position:relative;display:flex;height:44px;border-radius:4px;margin:8px 0 34px}
+.tl span{flex:1;display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:700;border-right:2px solid var(--bg)}
+.tl span:nth-child(odd){background:var(--ink);color:var(--bg)}
+.tl span:nth-child(even){background:color-mix(in srgb,var(--ink) 18%,var(--bg))}
+.mk{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--m1)}
+.mk i{position:absolute;top:100%;margin-top:4px;font-style:normal;font-size:14px;font-weight:700;white-space:nowrap;transform:translateX(-50%)}
+#xmas{background:var(--m3)}
+#today i{top:auto;bottom:100%;margin:0 0 4px}
+.tl{margin-top:34px}
+.weeks{list-style:none;margin:0;padding:0}
+.weeks li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.when{font-size:26px;white-space:nowrap}
+.weeks b{display:block}
+.weeks p{margin:2px 0 0;font-size:15px}
+.weeks .demo .when{color:var(--m1)}
+.codebox{position:relative;background:var(--panel);border-radius:6px}
+pre{margin:0;padding:18px;font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto}
+.copy{position:absolute;top:8px;right:8px;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:600 14px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--m2);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two ul{padding-left:18px;margin:0;font-size:15px}
+.two li{margin-bottom:6px}
+.box{border-top:3px solid var(--ink);padding-top:12px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){
+.rules,.feat,.two{grid-template-columns:minmax(0,1fr)}
+.weeks li{grid-template-columns:minmax(0,1fr);gap:2px}
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;white-space:normal}
+.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:600;font-size:14px}
+.br{grid-template-columns:5.5em minmax(0,1fr) 1.6em;gap:8px}
+.tl span{padding:0 6px}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<div>
+<h1>Cipher Quest: one algorithm each, an equal share of the work</h1>
+<p class="lead">For the CSC669 group project, we build a secret-agent game that runs our own DES, RSA and MD5 code through five stages. Each member owns one algorithm from start to finish, so everyone can explain their own code at the demo.</p>
+</div>
+<div class="figs">
+<div class="fg"><b class="big" id="days">28 days</b><span>until the online demo on 6 Jan 2027</span></div>
+<div class="fg"><b class="big">20 + 20</b><span>marks for the report and the demo</span></div>
+<div class="fg"><b class="big">5 stages</b><span>plus 4 required game features</span></div>
+<div class="fg"><b class="big">3 members</b><span>all must attend the demo</span></div>
+</div>
+</div>
+</header>
+
+<section class="band" style="padding-top:8px" aria-label="Five-stage route">
+<div class="wrap">
+<ol class="route">
+<li class="st m2"><span class="stop">1</span><div class="card"><span class="alg">RSA</span><h3>Key pair</h3><p>Random primes p and q, check they are prime, compute n and φ(n), list valid e, find d.</p><p class="ch">Challenge: judge the primes, pick e</p><span class="own">Member 2</span></div></li>
+<li class="st m1"><span class="stop">2</span><div class="card"><span class="alg">DES</span><h3>Encrypt the message</h3><p>64-bit key in hex, 16 subkeys, PKCS#7 padding, IP, 16 Feistel rounds, FP.</p><p class="ch">Challenge: answer an S-box question</p><span class="own">Member 1</span></div></li>
+<li class="st m2"><span class="stop">3</span><div class="card"><span class="alg">RSA</span><h3>Send the key</h3><p>Encrypt the DES key with the public key, byte by byte if n is small.</p><p class="ch">Challenge: enter d to recover the key</p><span class="own">Member 2</span></div></li>
+<li class="st m3"><span class="stop">4</span><div class="card"><span class="alg">MD5</span><h3>Hash the message</h3><p>128-bit digest, showing the padding and the state after each of the 4 rounds.</p><p class="ch">Challenge: avalanche, count changed bits</p><span class="own">Member 3</span></div></li>
+<li class="st m3"><span class="stop">5</span><div class="card"><span class="alg">All three</span><h3>Verify the packet</h3><p>Maybe tampered. RSA-decrypt the key, DES-decrypt the text, recompute MD5, compare.</p><p class="ch">Challenge: AUTHENTIC or TAMPERED</p><span class="own">Member 3</span></div></li>
+</ol>
+<div class="rails">
+<div class="packet">Packet sent to Stage 5: <span class="pk m1">DES ciphertext</span> + <span class="pk m2">RSA-encrypted DES key</span> + <span class="pk m3">MD5 digest</span></div>
+<div class="shell"><span class="chip m2">Member 2</span> Game shell around every stage: welcome screen, agent name, difficulty, time attack, scoring and leaderboard</div>
+</div>
+</div>
+</section>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#brief">The brief</a><a href="#split">Who does what</a><a href="#timeline">Timeline</a><a href="#interfaces">Interfaces</a><a href="#marking">Marking</a>
+</nav>
+
+<section class="band sec" id="brief">
+<div class="wrap">
+<h2>Five stages, four features, and the crypto must be our own code</h2>
+<p class="intro">Summary of Project 20264.pdf. The player is a secret agent who sends and receives a protected message.</p>
+<ul class="rules">
+<li>The game needs its own name, theme and storyline. "Cipher Quest" is only the project title.</li>
+<li>CLI or GUI, in Python, Java or any language we are comfortable with.</li>
+<li>We write the core steps of DES, RSA and MD5 ourselves.</li>
+<li>Built-in crypto libraries may only be used to check our results.</li>
+</ul>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Stage</th><th>What the game does</th><th>Player challenge</th><th>Owner</th></tr></thead>
+<tbody>
+<tr><td>1. RSA keys</td><td>Generates random primes p and q and checks they are prime. Computes n = p×q and φ(n) = (p−1)(q−1). Lists e values with gcd(e, φ(n)) = 1. Finds d with the Extended Euclidean Algorithm. Shows the public key (n, e) and private key (n, d).</td><td>Decide whether p and q are prime, then choose e</td><td>Member 2</td></tr>
+<tr><td>2. DES encrypt</td><td>Random 64-bit key, or an 8-character key, shown in hex. Builds 16 subkeys with PC-1, left shifts and PC-2, viewable. Converts text to 64-bit blocks with PKCS#7 padding. Runs IP, 16 rounds (E, XOR, S-boxes, P), then FP. Shows the ciphertext in hex and selected round outputs.</td><td>Answer at least one round question, such as one S-box's output for a 6-bit input</td><td>Member 1</td></tr>
+<tr><td>3. Key exchange</td><td>Encrypts the DES key with the receiver's public key (n, e), byte by byte if n is too small, and shows the encrypted key.</td><td>Use the private key (n, d) to recover the DES key and check it matches</td><td>Member 2</td></tr>
+<tr><td>4. MD5 hash</td><td>Computes the 128-bit digest (32 hex characters), showing the padding step and the result after each of the four rounds. Builds the packet.</td><td>Change one character and see how many digest bits change</td><td>Member 3</td></tr>
+<tr><td>5. Verify</td><td>Hands the packet back, sometimes secretly tampered. Player decrypts the key with RSA, decrypts the text with DES (subkeys in reverse), recomputes MD5 and compares digests.</td><td>Call AUTHENTIC or TAMPERED: right gains points, wrong loses points</td><td>Member 3</td></tr>
+</tbody>
+</table>
+</div>
+<div class="feat">
+<div class="ft"><h3>Time attack</h3><p>A time limit for each challenge.</p><div class="who"><span class="chip m2">Member 2</span></div></div>
+<div class="ft"><h3>Difficulty levels</h3><p>Easy: small primes, one block, ECB. Medium: larger primes, several blocks. Hard: larger primes, CBC with an IV, hidden tampering.</p><div class="who"><span class="chip m2">Member 2 settings</span><span class="chip m1">Member 1 CBC</span><span class="chip m3">Member 3 tampering</span></div></div>
+<div class="ft"><h3>Learning and step view</h3><p>Intermediate values for DES rounds, RSA working and MD5 rounds, and a hint for every challenge.</p><div class="who"><span class="chip m2">Member 2 toggle</span><span class="chip m1">Each owner</span></div></div>
+<div class="ft"><h3>Leaderboard</h3><p>Tracks the highest scores and the fastest players.</p><div class="who"><span class="chip m2">Member 2</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="band sec" id="split">
+<div class="wrap">
+<h2>One algorithm each, balanced by side work</h2>
+<p class="intro">DES is the heaviest algorithm, MD5 sits in the middle and RSA is the lightest. Whoever has the lighter algorithm takes more of the game and report work, so the totals come out even.</p>
+<div class="bal">
+<div class="br m1"><b>Member 1</b><div class="bar"><span class="a" style="width:75%">DES</span><span class="o" style="width:25%">Report</span></div><span class="tot">4</span></div>
+<div class="br m2"><b>Member 2</b><div class="bar"><span class="a" style="width:25%">RSA</span><span class="o" style="width:75%">Game shell and flowchart</span></div><span class="tot">4</span></div>
+<div class="br m3"><b>Member 3</b><div class="bar"><span class="a" style="width:50%">MD5</span><span class="o" style="width:50%">Stage 5 and report</span></div><span class="tot">4</span></div>
+</div>
+<p class="cap">Effort units are a planning guess, not a measurement: heavy 3, medium 2, light 1.</p>
+
+<div class="mem">
+<article class="mc m1">
+<div class="mh"><b class="big">Member 1</b><p>DES specialist. Give this to the strongest programmer: it is mostly bit manipulation.</p></div>
+<div class="mb">
+<h3>Code</h3>
+<ul>
+<li>DES key: random 64-bit or 8-character input, shown in hex</li>
+<li>Key schedule: PC-1, left shifts, PC-2, and a view of the 16 subkeys</li>
+<li>PKCS#7 padding and 64-bit blocks</li>
+<li>IP, 16 Feistel rounds (E, XOR, S-boxes, P), FP</li>
+<li>ECB mode, plus CBC with an IV for Hard</li>
+<li>DES decryption with reversed subkeys, used in Stage 5</li>
+<li>Round outputs and the S-box mini-challenge</li>
+<li>Step view and hints for Stage 2</li>
+<li>Check results against a library such as pycryptodome</li>
+</ul>
+<h3>Report</h3>
+<ul>
+<li>DES implementation section</li>
+<li>DES part of the worked example</li>
+<li>Reflection paragraph: DES's 56-bit key can be brute-forced, replace with AES</li>
+</ul>
+</div>
+</article>
+<article class="mc m2">
+<div class="mh"><b class="big">Member 2</b><p>RSA and game engine. RSA is the lightest algorithm, so this role also builds the game around it.</p></div>
+<div class="mb">
+<h3>Code</h3>
+<ul>
+<li>Random prime generator and primality check</li>
+<li>n, φ(n), list of valid e, d by Extended Euclidean</li>
+<li>Modular exponentiation; byte-by-byte encrypt and decrypt of the DES key</li>
+<li>Key recovery challenge (Stage 3)</li>
+<li>Step view and hints for Stages 1 and 3</li>
+<li>Welcome screen, agent name, difficulty menu</li>
+<li>Settings per level: prime size, block count, ECB or CBC</li>
+<li>Scoring, time attack timer, leaderboard saved to a file</li>
+</ul>
+<h3>Report</h3>
+<ul>
+<li>RSA implementation section</li>
+<li>RSA part of the worked example</li>
+<li>Flowchart of the five stages</li>
+<li>Steps to run the game</li>
+</ul>
+</div>
+</article>
+<article class="mc m3">
+<div class="mh"><b class="big">Member 3</b><p>MD5, Stage 5 and report compiler. Connects everyone's pieces at the end.</p></div>
+<div class="mb">
+<h3>Code</h3>
+<ul>
+<li>MD5 from scratch: padding, 4 rounds of 16 operations, state after each round</li>
+<li>Avalanche challenge: count the bits that changed</li>
+<li>Build the packet</li>
+<li>Stage 5: secret tampering, hidden in Hard mode</li>
+<li>Receive steps calling Member 1's DES decrypt and Member 2's RSA decrypt</li>
+<li>Compare digests, score AUTHENTIC or TAMPERED</li>
+<li>Step view and hints for Stages 4 and 5</li>
+<li>Check results against hashlib.md5</li>
+</ul>
+<h3>Report</h3>
+<ul>
+<li>MD5 implementation section and its part of the worked example</li>
+<li>Compile the final report and screenshots</li>
+<li>Reflection paragraph: MD5 collisions are practical, replace with SHA-256 or SHA-3</li>
+<li>Merge the reflection into one page</li>
+</ul>
+</div>
+</article>
+</div>
+
+<div class="together">
+<h3>All three together</h3>
+<ul>
+<li>First meeting: choose the game's name, theme, storyline and language</li>
+<li>Agree on the function interfaces before anyone codes</li>
+<li>Use one shared message and key for the worked example</li>
+<li>Test each other's stages</li>
+<li>Each makes the slides for their own part</li>
+<li>Each presents and explains their own code at the demo</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band sec" id="timeline">
+<div class="wrap">
+<h2>Four weeks to the 6 January demo</h2>
+<p class="intro">A suggested pace from 9 December. Week 3 is the holiday week, so plan around it.</p>
+<div class="tl" id="tl">
+<span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span>
+<div class="mk" id="xmas" style="left:57.1%"><i>25 Dec</i></div>
+<div class="mk" id="today" style="left:0%"><i>Today</i></div>
+</div>
+<ol class="weeks">
+<li><span class="when">9–15 Dec</span><div><b>Week 1: set up</b><p>Pick the game's name, theme, storyline and language. Agree on the interfaces below. Start the algorithms.</p></div></li>
+<li><span class="when">16–22 Dec</span><div><b>Week 2: algorithms done</b><p>DES, RSA and MD5 finished and checked against library output.</p></div></li>
+<li><span class="when">23–29 Dec</span><div><b>Week 3: put it together</b><p>Plug the stages into the game shell, add the four features and Stage 5.</p></div></li>
+<li><span class="when">30 Dec–5 Jan</span><div><b>Week 4: finish</b><p>Full testing on all three difficulty levels, screenshots, report, slides and a demo rehearsal.</p></div></li>
+<li class="demo"><span class="when">6 Jan</span><div><b>Online demo</b><p>All three attend. Each explains the code they wrote.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section class="band sec" id="interfaces">
+<div class="wrap">
+<h2>Agree on these functions before anyone codes</h2>
+<p class="intro">If the names, inputs and outputs are fixed in week 1, the three parts plug together without rework. Python is shown as an example; keep the same shape in any language. Each function can take a trace list and append its intermediate values to it for the step view.</p>
+<div class="codebox">
+<button class="copy" id="copy" type="button">Copy</button>
+<pre id="code"># des.py  (Member 1)
+def des_subkeys(key: bytes) -> list[int]: ...            # 16 x 48-bit subkeys
+def des_encrypt(data: bytes, key: bytes, mode="ECB", iv=None, trace=None) -> bytes: ...
+def des_decrypt(data: bytes, key: bytes, mode="ECB", iv=None, trace=None) -> bytes: ...
+
+# rsa.py  (Member 2)
+def random_prime(bits: int) -> int: ...
+def is_prime(n: int) -> bool: ...
+def valid_exponents(phi: int) -> list[int]: ...           # every e with gcd(e, phi) == 1
+def mod_inverse(e: int, phi: int) -> int: ...             # Extended Euclidean Algorithm
+def rsa_encrypt_bytes(data: bytes, n: int, e: int) -> list[int]: ...
+def rsa_decrypt_bytes(blocks: list[int], n: int, d: int) -> bytes: ...
+
+# md5.py  (Member 3)
+def md5_hex(data: bytes, trace=None) -> str: ...          # 32 hex characters
+def bits_changed(hex_a: str, hex_b: str) -> int: ...      # for the avalanche challenge</pre>
+</div>
+</div>
+</section>
+
+<section class="band sec" id="marking">
+<div class="wrap">
+<h2>What gets marked: report 20, demo 20</h2>
+<div class="two">
+<div class="box">
+<h3>Report (20 marks)</h3>
+<ul>
+<li>Source code, with comments on the DES, RSA and MD5 functions</li>
+<li>How the game works, with a flowchart of the five stages</li>
+<li>How DES, RSA and MD5 are implemented, with a worked example of one message</li>
+<li>Steps to run the game</li>
+<li>Screenshots of the game</li>
+<li>One-page reflection on what we learned, with one weakness each of DES and MD5 today and the modern algorithm that should replace them</li>
+</ul>
+</div>
+<div class="box">
+<h3>Demo and presentation (20 marks)</h3>
+<ul>
+<li>Online demonstration on 6 January 2027, or another agreed date</li>
+<li>Every member must attend</li>
+<li>Each member must explain the part of the code they developed</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="band sec">
+<div class="wrap">
+<p>Based on Project 20264.pdf for CSC669 Cryptography Algorithm. Member names are to be filled in; the split assumes Member 1 is the most confident programmer.</p>
+</div>
+</footer>
+
+<script>
+{
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const start=new Date(2026,11,9);
+const demo=new Date(2027,0,6);
+const day=86400000;
+const left=Math.round((demo-today)/day);
+const daysEl=document.getElementById('days');
+if(left>1)daysEl.textContent=left+' days';
+else if(left===1)daysEl.textContent='1 day';
+else if(left===0)daysEl.textContent='Today';
+else daysEl.textContent='Done';
+const span=(demo-start)/day;
+const pos=Math.min(Math.max((today-start)/day/span,0),1);
+const mk=document.getElementById('today');
+mk.style.left=(pos*100).toFixed(1)+'%';
+if(pos>=1)mk.style.display='none';
+const lab=mk.querySelector('i');
+if(pos<.08)lab.style.transform='none';
+else if(pos>.92)lab.style.transform='translateX(-100%)';
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText(document.getElementById('code').textContent);btn.textContent='Copied'}
+catch(e){btn.textContent='Select and copy'}
+setTimeout(()=>{btn.textContent='Copy'},1800);
+});
+}
+</script>
+</body>
+</html>
