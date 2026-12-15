@@ -1,0 +1,1 @@
+pycryptodome  # only used in tests/ to check our DES; never import it in algorithms/

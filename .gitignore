@@ -27,3 +27,6 @@ desktop.ini
 # Local secrets and settings
 .env
 .claude/settings.local.json
+
+# Game data that each laptop keeps for itself
+data/*.json
