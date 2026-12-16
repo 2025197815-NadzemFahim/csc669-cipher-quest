@@ -1,6 +1,6 @@
 """
 Stage 3: Secure Key Exchange using RSA (Challenge 3)
-Owner: Nadzem
+Owner: Member 2
 
 The stage must:
 1. Encrypt the DES key with the public key (n, e), byte by byte when n is too small.

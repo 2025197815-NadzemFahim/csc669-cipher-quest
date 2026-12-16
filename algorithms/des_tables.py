@@ -1,6 +1,6 @@
 """
 DES constant tables.
-Owner: Adam
+Owner: Member 1
 
 Copy each table from the DES standard (FIPS 46-3) or the lecture notes.
 Values are 1-based bit positions, exactly as printed in the standard.

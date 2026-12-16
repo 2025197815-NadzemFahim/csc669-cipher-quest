@@ -1,6 +1,6 @@
 """
 Difficulty levels and scoring.
-Owner: Nadzem
+Owner: Member 2
 
 From the brief:
 - Easy: small primes and a one-block message (ECB).

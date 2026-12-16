@@ -1,6 +1,6 @@
 """
 MD5, our own implementation.
-Owner: Nadzem
+Owner: Member 3
 
 What the brief requires:
 - A 128-bit digest shown as 32 hexadecimal characters.

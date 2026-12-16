@@ -1,6 +1,6 @@
 """
 Stage 1: RSA Key Generation (Challenge 1)
-Owner: Nadzem
+Owner: Member 2
 
 The stage must:
 1. Generate random p and q in the difficulty's prime_range and ask

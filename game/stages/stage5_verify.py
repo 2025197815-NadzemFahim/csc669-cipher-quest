@@ -1,6 +1,6 @@
 """
 Stage 5: Decryption and Integrity Verification (Challenge 5)
-Owner: Adam
+Owner: Member 3
 
 The stage must:
 1. Hand the packet back to the player. Using tamper_chance from settings,

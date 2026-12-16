@@ -1,6 +1,6 @@
 """
 Tests for algorithms/des.py
-Owner: Adam
+Owner: Member 1
 
 Uses the classic worked example (key 133457799BBCDFF1) and, when installed,
 pycryptodome as a second opinion:  pip install -r requirements.txt

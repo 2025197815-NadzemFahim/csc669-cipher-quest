@@ -1,6 +1,6 @@
 """
 Leaderboard: highest scores and fastest players.
-Owner: Nadzem
+Owner: Member 2
 
 Saved to data/leaderboard.json. Each laptop keeps its own file, and git ignores it,
 so scores from testing never cause merge conflicts.

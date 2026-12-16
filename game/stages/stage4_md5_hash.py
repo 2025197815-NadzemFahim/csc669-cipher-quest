@@ -1,6 +1,6 @@
 """
 Stage 4: Message Hashing using MD5 (Challenge 4)
-Owner: Nadzem
+Owner: Member 3
 
 The stage must:
 1. Compute the MD5 digest (32 hex characters) of the original message.

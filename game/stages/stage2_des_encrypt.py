@@ -1,6 +1,6 @@
 """
 Stage 2: DES Key Generation and Encryption (Challenge 2)
-Owner: Adam
+Owner: Member 1
 
 The stage must:
 1. Generate a random 64-bit DES key (or let the player type 8 characters) and show it in hex.

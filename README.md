@@ -9,22 +9,13 @@ Group project for CSC669 Cryptography Algorithm: an interactive secret-agent gam
 
 ## Who does what
 
-Our group of three splits two projects: **Aniq** does the Computer Security group project, and **Adam** and **Nadzem** build this one.
-
-| | Adam | Nadzem |
+| Member | Owns | Also builds |
 |---|---|---|
-| Algorithms | DES (`des.py`, `des_tables.py`) | RSA (`rsa.py`) and MD5 (`md5.py`) |
-| Stages | Stage 2 (DES encryption), Stage 5 (tampering, decryption, AUTHENTIC/TAMPERED) | Stage 1 (RSA keys), Stage 3 (key exchange), Stage 4 (MD5, avalanche, packet) |
-| Game | CBC mode for Hard, hidden tampering | Game engine: welcome screen, difficulty, time attack, scoring, step view, leaderboard |
-| Tests | `test_des.py` | `test_rsa.py`, `test_md5.py` |
-| Report | DES section, compiles the final report, screenshots, DES part of the reflection | RSA and MD5 sections, flowchart of the 5 stages, steps to run, MD5 part of the reflection |
-| Demo | Explains DES and Stage 5 | Explains RSA, MD5 and the game engine |
-
-Why it's fair: DES is the hardest algorithm, so Adam's other work is Stage 5 and compiling the report. RSA is the easiest, so Nadzem also takes MD5 and the game engine.
+| Member 1 | DES (Stage 2, DES decryption, CBC mode) | DES report section |
+| Member 2 | RSA (Stages 1 and 3) | Game engine: menu, difficulty, timer, scoring, leaderboard; flowchart |
+| Member 3 | MD5 (Stage 4) | Stage 5 verification and tampering; compiles the report |
 
 DES, RSA and MD5 must be our own code. Crypto libraries are only allowed in `tests/` to check our results.
-
-The brief says every group member must attend the demo and explain the code they developed. Check with the lecturer how Aniq should be presented for this project.
 
 ## Project structure
 
@@ -34,28 +25,28 @@ csc669-cipher-quest/
 ├── requirements.txt             Libraries for the tests only (pycryptodome)
 │
 ├── algorithms/                  OUR OWN DES, RSA AND MD5. No crypto libraries in here.
-│   ├── des.py                   Adam: key schedule, Feistel rounds, ECB/CBC, padding
-│   ├── des_tables.py            Adam: PC-1, PC-2, IP, FP, E, P, S-boxes, shifts
-│   ├── rsa.py                   Nadzem: primes, gcd, Extended Euclidean, mod_pow, keys
-│   └── md5.py                   Nadzem: padding, 4 rounds, digest, bit counting
+│   ├── des.py                   Member 1: key schedule, Feistel rounds, ECB/CBC, padding
+│   ├── des_tables.py            Member 1: PC-1, PC-2, IP, FP, E, P, S-boxes, shifts
+│   ├── rsa.py                   Member 2: primes, gcd, Extended Euclidean, mod_pow, keys
+│   └── md5.py                   Member 3: padding, 4 rounds, digest, bit counting
 │
 ├── game/                        THE GAME: screens, rules and scoring
-│   ├── engine.py                Nadzem: welcome screen, difficulty, runs the 5 stages
+│   ├── engine.py                Member 2: welcome screen, difficulty, runs the 5 stages
 │   ├── state.py                 Shared data passed from stage to stage (agree changes together)
-│   ├── settings.py              Nadzem: Easy / Medium / Hard settings and points
+│   ├── settings.py              Member 2: Easy / Medium / Hard settings and points
 │   ├── ui.py                    Shared helpers for printing and asking questions
-│   ├── leaderboard.py           Nadzem: highest scores and fastest players
+│   ├── leaderboard.py           Member 2: highest scores and fastest players
 │   └── stages/                  ONE FILE PER STAGE, each with a run(state) function
-│       ├── stage1_rsa_keygen.py     Nadzem
-│       ├── stage2_des_encrypt.py    Adam
-│       ├── stage3_key_exchange.py   Nadzem
-│       ├── stage4_md5_hash.py       Nadzem
-│       └── stage5_verify.py         Adam
+│       ├── stage1_rsa_keygen.py     Member 2
+│       ├── stage2_des_encrypt.py    Member 1
+│       ├── stage3_key_exchange.py   Member 2
+│       ├── stage4_md5_hash.py       Member 3
+│       └── stage5_verify.py         Member 3
 │
 ├── tests/                       CHECKS that our algorithms give correct answers
-│   ├── test_des.py              Adam: known DES example + pycryptodome
-│   ├── test_rsa.py              Nadzem: textbook RSA example + pow()
-│   └── test_md5.py              Nadzem: compared with hashlib
+│   ├── test_des.py              Member 1: known DES example + pycryptodome
+│   ├── test_rsa.py              Member 2: textbook RSA example + pow()
+│   └── test_md5.py              Member 3: compared with hashlib
 │
 ├── data/                        Saved game data (leaderboard.json). Not uploaded to GitHub.
 │

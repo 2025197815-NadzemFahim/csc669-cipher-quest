@@ -1,6 +1,6 @@
 """
 DES (Data Encryption Standard), our own implementation.
-Owner: Adam
+Owner: Member 1
 
 What the brief requires:
 - Random 64-bit key, or an 8-character key from the player, shown in hex.
