@@ -1,6 +1,6 @@
 """
 Shared game state: the one object every stage reads from and writes to.
-Owner: Member 2. Every stage depends on these names, so agree any change with the group.
+Owner: Nadzem. Every stage depends on these names, so agree any change with the group.
 """
 
 import time

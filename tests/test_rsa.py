@@ -1,6 +1,6 @@
 """
 Tests for algorithms/rsa.py
-Owner: Member 2
+Owner: Nadzem
 
 Uses the textbook example p = 61, q = 53, e = 17, which gives n = 3233 and d = 2753.
 Python's built-in pow() is only used here, to check mod_pow.

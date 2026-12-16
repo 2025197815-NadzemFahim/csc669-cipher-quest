@@ -1,6 +1,6 @@
 """
 Shared screen helpers so every stage looks and behaves the same.
-Owner: Member 2. Anyone may add a helper; tell the group when you do.
+Owner: Nadzem. Anyone may add a helper; tell the group when you do.
 """
 
 import time

@@ -1,6 +1,6 @@
 """
 Tests for algorithms/md5.py
-Owner: Member 3
+Owner: Nadzem
 
 hashlib is only used here, to check our answers.
 """

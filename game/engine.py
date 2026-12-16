@@ -1,6 +1,6 @@
 """
 Game engine: welcome screen, difficulty, runs the five stages, final score.
-Owner: Member 2
+Owner: Nadzem
 
 Still to build here:
 - Our own game name, theme and storyline (replace GAME_NAME and the story lines).
