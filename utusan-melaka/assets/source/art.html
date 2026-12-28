@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Utusan Melaka artwork</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:transparent}
+.s{position:absolute;overflow:hidden}
+.s svg{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<!--
+Every drawing in the game, as SVG shapes. make_art.py fills in SPRITES (which drawing,
+where, how big), opens this page in Chrome and saves each drawing as a PNG.
+To change a drawing: edit its shapes here, then run  python assets/source/make_art.py
+-->
+<script>
+const SPRITES = /*SPRITES*/[];
+const INK = '#1d1613', GOLD = '#f2b705', MAROON = '#7a1f2b', WOOD = '#a65f2d', WOOD2 = '#8a4b21', PAPER = '#fff1c4';
+const pen = 'stroke="#1d1613" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"';
+const wrap = (w, h, shapes) => `<svg viewBox="0 0 ${w} ${h}"><g ${pen}>${shapes}</g></svg>`;
+// Put a 120 x 120 drawing inside a bigger scene.
+const place = (shapes, x, y, size) => `<g transform="translate(${x} ${y}) scale(${size / 120})">${shapes}</g>`;
+const at = (shapes, x, y, scale = 1) => `<g transform="translate(${x} ${y}) scale(${scale})">${shapes}</g>`;
+const dot = (x, y, r, fill = INK) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="none"/>`;
+const times = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join('');
+
+/* ------------------------------------------------------------ characters */
+function bendahara(mood) {
+  const sad = mood === 'sad', skin = '#c98f62', hair = '#3a2c25';
+  const brows = sad ? '<path stroke-width="3.6" d="M41 46q6-6 14-8M79 46q-6-6-14-8"/>' : '<path stroke-width="3.6" d="M41 45q7-6 15-3M79 45q-7-6-15-3"/>';
+  const mouth = sad ? '<path d="M53 81q7-5 14 0"/>' : '<path fill="#8c2f2a" d="M52 77q8 8 16 0Z"/>';
+  const drops = sad ? '<path fill="#8fd0f0" stroke-width="1.8" d="M42 62q-5 8 0 11 5-3 0-11ZM80 62q-5 8 0 11 5-3 0-11ZM94 34q-6 10 0 13 6-3 0-13Z"/>' : '';
+  return `<g transform="translate(0 4)"><path fill="${MAROON}" d="M6 121Q10 91 44 86H76Q110 91 114 121Z"/>
+    <path fill="#b07a4e" d="M50 74h20v13q-10 9-20 0Z"/>
+    <path fill="${GOLD}" d="M44 86q16 16 32 0l6 5q-22 23-44 0Z"/><path stroke="${GOLD}" stroke-width="5" d="M60 107v14"/>
+    ${[[24, 108], [36, 114], [96, 108], [84, 114]].map(([x, y]) => `<path fill="${GOLD}" stroke="none" d="M${x} ${y - 5}l4 5-4 5-4-5Z"/>`).join('')}
+    <ellipse fill="${skin}" cx="34" cy="58" rx="5" ry="7"/><ellipse fill="${skin}" cx="86" cy="58" rx="5" ry="7"/>
+    <ellipse fill="${skin}" cx="60" cy="55" rx="26" ry="30"/>
+    <path fill="${GOLD}" d="M32 43Q31 26 47 22L82 1Q88 11 81 22 90 30 88 43 60 31 32 43Z"/>
+    <path stroke-width="2" d="M36 37Q58 23 84 29M44 25Q62 20 80 22M56 18Q70 14 83 12"/><path fill="#c8281e" stroke-width="2" d="M47 27l5-6 6 6-6 7Z"/>
+    ${brows}${dot(50, 56, 3)}${dot(70, 56, 3)}
+    <ellipse cx="42" cy="67" rx="5" ry="3.5" fill="#d97f58" stroke="none" opacity=".7"/><ellipse cx="78" cy="67" rx="5" ry="3.5" fill="#d97f58" stroke="none" opacity=".7"/>
+    <path stroke-width="2" d="M60 59q-4 6 1 8"/>${mouth}
+    <path fill="${hair}" d="M41 73q8-9 19-3 11-6 19 3-6 3-11 1-5-2-8-2t-8 2-11-1Z"/>
+    <path fill="${hair}" d="M51 85q9 4 18 0 0 13-9 16-9-3-9-16Z"/><path stroke="#8b7d73" stroke-width="1.6" d="M57 88v8M63 88v8"/>${drops}</g>`;
+}
+
+function lanun(mood) {
+  const caught = mood === 'caught', skin = '#d9a273', hair = '#2b2320';
+  const eye = caught ? `<circle cx="49" cy="55" r="6" fill="#fff" stroke-width="1.8"/>${dot(49, 55, 2.3)}` : `${dot(50, 56, 3)}`;
+  const brow = caught ? '<path stroke-width="3.6" d="M40 43q7-6 14-2"/>' : '<path stroke-width="3.8" d="M39 44l16 6"/>';
+  const mouth = caught
+    ? '<ellipse cx="60" cy="81" rx="6" ry="7" fill="#8c2f2a"/>'
+    : `<path fill="#fff" d="M46 76q14 5 28-4-3 15-15 15-10 0-13-11Z"/><path stroke-width="1.6" d="M53 78l1 8M60 78v9M67 76l-1 9"/><path fill="${GOLD}" stroke-width="1.4" d="M54 78h6v7l-6-1Z"/>`;
+  const drops = caught ? '<path fill="#8fd0f0" stroke-width="1.8" d="M22 40q-6 10 0 14 6-4 0-14ZM98 58q-6 10 0 14 6-4 0-14Z"/>' : '';
+  return `<path fill="#24303f" d="M6 121Q10 91 44 86H76Q110 91 114 121Z"/>
+    <path fill="#c4895c" d="M50 78h20v12H50Z"/><path fill="#fff" d="M44 88L60 121 76 88Z"/><path stroke="#c8281e" stroke-width="4" d="M50 95h20M54 103h12M57 111h6"/>
+    <path stroke-width="3" d="M43 87L58 121M77 87L62 121"/>${dot(30, 112, 2.6, GOLD)}${dot(90, 112, 2.6, GOLD)}
+    <ellipse fill="${skin}" cx="34" cy="58" rx="5" ry="7"/><ellipse fill="${skin}" cx="86" cy="58" rx="5" ry="7"/>
+    <circle cx="87" cy="69" r="5" stroke-width="5"/><circle cx="87" cy="69" r="5" stroke="${GOLD}" stroke-width="2.4"/>
+    <ellipse fill="${skin}" cx="60" cy="54" rx="26" ry="29"/>
+    <path fill="${hair}" d="M34 58Q33 99 60 104 87 99 86 58 82 72 72 70 60 66 48 70 38 72 34 58Z"/>${mouth}
+    <path fill="${hair}" d="M60 71q8-8 18-3 5 2 8-4 1 11-9 12-10 1-17-5-7 6-17 5-10-1-9-12 3 6 8 4 10-5 18 3Z"/>
+    <path stroke-width="2" d="M60 58q-4 6 1 8"/>
+    <path fill="#c8281e" d="M33 43Q32 14 60 13T87 43Q60 33 33 43Z"/><path fill="#c8281e" d="M85 37l17-8-5 13 10 7-21-3Z"/>
+    ${[[46, 25], [60, 20], [74, 25], [53, 33], [68, 33]].map(([x, y]) => dot(x, y, 2.4, '#fff')).join('')}
+    ${eye}${brow}<path stroke-width="2.6" d="M35 43L87 60"/><path fill="${INK}" d="M62 48l18 5q0 14-10 13-9-3-8-18Z"/>${drops}`;
+}
+
+/* --------------------------------------------------------------- objects */
+const flower = (x, y, r, petal, centre) => `<g transform="translate(${x} ${y}) scale(${r / 50})"><g fill="${petal}" stroke-width="2.5">${times(8, i => `<ellipse cx="0" cy="-26" rx="11" ry="20" transform="rotate(${i * 45})"/>`)}</g><circle fill="${centre}" r="13"/></g>`;
+
+const chestBase = `<path fill="${WOOD2}" d="M12 62H108V106Q108 110 104 110H16Q12 110 12 106Z"/><path stroke="#6b3818" stroke-width="2" d="M14 78H106M14 94H106"/>
+  <path fill="${GOLD}" d="M24 62h11v48H24ZM85 62h11v48H85Z"/><path fill="${GOLD}" d="M10 56H110V66H10Z"/>`;
+const chestLock = `<path fill="#ffd95c" d="M47 54h26v24q-13 11-26 0Z"/><circle fill="${INK}" cx="60" cy="65" r="4.6"/><path stroke-width="5" d="M60 67v8"/>`;
+const chest = open => open
+  ? `<path fill="#5b3015" d="M12 58Q12 6 60 6T108 58Z"/><path fill="${WOOD}" d="M12 58Q12 6 60 6T108 58H98Q98 17 60 17T22 58Z"/><path fill="${GOLD}" d="M26 27q5-7 11-11l5 7q-6 4-10 10ZM94 27q-5-7-11-11l-5 7q6 4 10 10Z"/>
+     <ellipse fill="#ffe98a" cx="60" cy="56" rx="42" ry="13" stroke="none"/><path stroke="#ffe98a" stroke-width="4" d="M60 24V34M38 31l5 9M82 31l-5 9"/>${chestBase}${chestLock}`
+  : `<path fill="${WOOD}" d="M12 58Q12 20 60 20T108 58Z"/><path stroke="#7d4520" stroke-width="2" d="M18 44Q60 30 102 44"/><path fill="${GOLD}" d="M24 34q5-5 11-7v31H24ZM96 34q-5-5-11-7v31H96Z"/>${chestBase}${chestLock}`;
+
+// Three rolled scrolls: orange ribbon = DES, blue = RSA, violet = MD5.
+const roll = (x, y, turn, ribbon) => `<g transform="rotate(${turn} ${x + 10} 70)"><path fill="${PAPER}" d="M${x} ${y}h21v62h-21Z"/><ellipse fill="#e8cf8c" cx="${x + 10.5}" cy="${y}" rx="10.5" ry="5"/><path stroke-width="1.6" d="M${x + 6} ${y}q4-3 8 0"/><path fill="${ribbon}" d="M${x - 2} ${y + 14}h25v15h-25Z"/></g>`;
+const tube = `${roll(28, 18, -15, '#c9430b')}${roll(71, 18, 15, '#7a2bb8')}${roll(49.5, 8, 0, '#1f55e0')}
+  <path fill="${WOOD}" d="M25 58H95V104Q95 113 86 113H34Q25 113 25 104Z"/><path stroke="#c98d4f" stroke-width="3" d="M33 74V98"/>
+  <path fill="${GOLD}" d="M21 54H99V67H21ZM23 98H97V107H23Z"/>${flower(60, 83, 12, MAROON, GOLD)}`;
+
+const seal = `<g fill="${GOLD}">${times(14, i => `<circle cx="${60 + 45 * Math.cos(i * Math.PI / 7)}" cy="${60 + 45 * Math.sin(i * Math.PI / 7)}" r="11"/>`)}</g><circle fill="${GOLD}" cx="60" cy="60" r="46" stroke="none"/>
+  <circle fill="${MAROON}" cx="60" cy="60" r="41"/><circle stroke="${GOLD}" stroke-width="2" cx="60" cy="60" r="36"/>${flower(60, 60, 34, GOLD, '#fff1c4')}`;
+
+const wave = `<path fill="#1f8fa6" d="M3 50Q8 15 33 10 53 8 57 26 47 17 38 24 31 32 43 50Z"/><path fill="#fff" stroke-width="2" d="M33 10Q53 8 57 26 47 17 38 24 34 28 35 34 24 26 33 10Z"/><path stroke="#fff" stroke-width="2.5" d="M12 43q4-13 13-19"/><path d="M1 50H58"/>`;
+
+// The secret script comes in three layers: the scroll, the quill that moves, and the ink pot.
+const TOOL = 270;
+const roller = y => `<path fill="${WOOD2}" d="M28 ${y}H242V${y + 25}H28Z"/><path stroke="#b9743f" stroke-width="3" d="M38 ${y + 7}H232"/><path fill="${GOLD}" d="M14 ${y - 5}H31V${y + 30}H14ZM239 ${y - 5}H256V${y + 30}H239Z"/>`;
+const scroll = `<path fill="${PAPER}" d="M46 34Q40 130 46 232H224Q230 130 224 34Z"/><path fill="#ecd798" stroke="none" d="M47 36H223V50H47Z"/>
+  <path stroke="#d3a94a" stroke-width="2.5" d="M58 60H212V212H58Z"/>${[[58, 60], [212, 60], [58, 212], [212, 212]].map(([x, y]) => `<path fill="${GOLD}" stroke-width="1.6" d="M${x} ${y - 7}l7 7-7 7-7-7Z"/>`).join('')}
+  <path stroke="#cdb279" stroke-width="3" d="M78 158q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0M78 176q6-6 12 0t12 0 12 0 12 0 12 0M78 194q6-6 12 0t12 0 12 0"/>${roller(14)}${roller(226)}`;
+const quill = `<g transform="translate(98 209) rotate(-26)"><path fill="#fff" d="M44-2Q76-26 126-24 172-20 186 2 160 16 116 15 74 14 44 2Z"/><path fill="#2a9aa0" d="M146-23Q176-18 186 2 170 12 146 14Q158-4 146-23Z"/>
+  <path stroke-width="2" d="M66-3l10-13M84-3l12-17M104-3l12-18M124-3l10-19M78 3l10 9M100 3l10 11M122 3l10 11"/><path stroke-width="4" d="M8 0H178"/><path fill="${GOLD}" d="M10-5H40V5H10Z"/><path fill="${INK}" d="M0 0L14-5V5Z"/></g>`;
+const inkPot = `<path fill="#24303f" d="M196 218H250Q264 240 250 262H196Q182 240 196 218Z"/><path fill="#3c4c60" d="M203 204H243V218H203Z"/><ellipse fill="${INK}" cx="223" cy="204" rx="20" ry="5"/><path stroke="#7a8da5" stroke-width="4" d="M198 230q-5 10 1 20"/>${flower(224, 240, 13, GOLD, MAROON)}`;
+
+/* ----------------------------------------------------------- ships and sea */
+const boat = (x, y, s, sail = '#fffaf0', hull = WOOD2) => `<g transform="translate(${x} ${y}) scale(${s})"><path stroke-width="3.5" d="M0 2V-44"/><path fill="${sail}" d="M4-42Q32-28 26-5H4Z"/><path fill="${GOLD}" d="M-4-38Q-24-24-21-5H-4Z"/><path fill="${MAROON}" d="M0-44l14 3-14 5Z"/><path fill="${hull}" d="M-34-2Q0 5 38-8 32 15 17 18H-17Q-30 14-34-2Z"/></g>`;
+
+const crest = (y, step, colour, width, shift = 0) => `<path stroke="${colour}" stroke-width="${width}" d="M${-40 + shift} ${y}${`q${step / 4}-${step / 6} ${step / 2} 0t${step / 2} 0`.repeat(Math.ceil(1100 / step))}"/>`;
+
+const ship = `
+  <path stroke-width="15" d="M492 206V480M596 262V470"/><path stroke="${WOOD}" stroke-width="10" d="M492 206V480M596 262V470"/>
+  <path fill="${GOLD}" d="M482 232Q398 292 404 424 446 440 482 430Z"/><path stroke="#c99400" stroke-width="2.5" d="M464 256Q428 320 434 430M480 300Q440 330 410 388"/>
+  <path fill="#fffaf0" d="M502 220Q606 262 582 434 542 450 502 438Z"/><path stroke="#dccfb4" stroke-width="2.5" d="M520 232Q560 300 548 440M503 290Q560 292 590 318M503 372Q556 370 588 386"/>
+  <path fill="#fffaf0" d="M604 276Q676 318 660 432 630 444 604 436Z"/><path stroke="#dccfb4" stroke-width="2.5" d="M618 288Q644 340 636 436"/>
+  ${flower(545, 338, 34, MAROON, GOLD)}
+  <path fill="${MAROON}" d="M492 200l54 14-54 16ZM596 256l42 11-42 13Z"/>${dot(492, 204, 5, GOLD)}${dot(596, 260, 5, GOLD)}
+  <path fill="${WOOD}" d="M330 424H412V480H330Z"/><path fill="#5b3420" d="M344 440h20v24h-20ZM378 440h20v24h-20Z"/><path fill="${MAROON}" d="M314 428L344 392H400L430 428Z"/><path stroke="${GOLD}" stroke-width="4" d="M320 426H424M344 393H400"/>
+  ${place(bendahara('happy'), 424, 374, 112)}
+  <path fill="${WOOD2}" d="M308 466Q324 548 392 574H574Q640 552 668 440 628 478 584 482H372Q338 482 308 466Z"/>
+  <path stroke="#6b3818" stroke-width="3" d="M336 526Q380 540 470 540T624 520M362 556Q420 562 480 562T596 554"/>
+  <path stroke="${INK}" stroke-width="12" d="M311 472Q340 492 372 492H586Q632 488 662 456"/><path stroke="${GOLD}" stroke-width="7" d="M311 472Q340 492 372 492H586Q632 488 662 456"/>
+  ${times(6, i => `<circle fill="${MAROON}" cx="${392 + i * 37}" cy="516" r="14"/><circle fill="${GOLD}" cx="${392 + i * 37}" cy="516" r="5.5"/>`)}
+  <path fill="${GOLD}" d="M656 462Q684 436 672 404 662 398 666 388 690 384 704 400 718 404 716 416 706 420 694 416 700 446 668 470Z"/>${dot(692, 402, 3.4)}<path stroke-width="2.4" d="M676 412q8 6 6 18M672 440q8-4 12-12"/><path fill="#c8281e" stroke-width="2" d="M668 388q-10-12-2-20 2 10 10 14 0-10 8-12-2 10 4 16Z"/>`;
+
+const palace = `
+  <path stroke-width="9" d="M54 436V468M92 436V468M130 436V468M194 436V468M232 436V468M270 436V468"/>
+  <path fill="${WOOD}" d="M34 424H288V438H34Z"/><path fill="#d79a5b" d="M48 368H274V424H48Z"/>
+  ${[60, 98, 200, 238].map(x => `<path fill="#5b3420" d="M${x} 412V390q12-14 24 0v22Z"/><path stroke="${GOLD}" stroke-width="3" d="M${x} 412h24"/>`).join('')}
+  <path fill="#5b3420" d="M144 424V386q17-18 34 0v38Z"/><path fill="${WOOD}" d="M138 438H184L194 470H128Z"/><path d="M136 448H187M132 459H191"/>
+  <path fill="${MAROON}" d="M12 372L62 316H260L310 372Z"/><path stroke="${GOLD}" stroke-width="5" d="M18 370H304"/><path stroke="#5d1520" stroke-width="2.5" d="M52 330L36 366M92 320L82 366M230 320L240 366M270 330L286 366"/>
+  <path fill="#983543" d="M112 372L161 322 210 372Z"/><path stroke="${GOLD}" stroke-width="4" d="M118 370L161 327 204 370"/>${flower(161, 356, 13, GOLD, MAROON)}
+  <path fill="#d79a5b" d="M104 288H218V318H104Z"/>${[116, 142, 168, 194].map(x => `<path fill="#5b3420" d="M${x} 296h13v16h-13Z"/>`).join('')}
+  <path fill="${MAROON}" d="M80 292L116 250H206L242 292Z"/><path stroke="${GOLD}" stroke-width="4.5" d="M86 290H236"/>
+  <path fill="#d79a5b" d="M138 230H184V252H138Z"/><path fill="${MAROON}" d="M122 234L161 192 200 234Z"/><path stroke="${GOLD}" stroke-width="4" d="M128 232H194"/>
+  <path stroke-width="7" d="M161 192V172"/><path stroke="${GOLD}" stroke-width="3" d="M161 192V172"/>${dot(161, 170, 5, GOLD)}<path stroke-width="6" d="M12 372q-10-6-8-16M310 372q10-6 8-16"/><path stroke="${GOLD}" stroke-width="2.6" d="M12 372q-10-6-8-16M310 372q10-6 8-16"/>`;
+
+const palm = (x, y, h, lean) => `<path stroke-width="13" d="M${x} ${y}q${lean} ${-h / 2} ${lean / 2} ${-h}"/><path stroke="#8a5a33" stroke-width="8" d="M${x} ${y}q${lean} ${-h / 2} ${lean / 2} ${-h}"/>${[-172, -130, -88, -46, -4].map(r => `<path fill="#3a7d46" transform="translate(${x + lean / 2} ${y - h}) rotate(${r})" d="M0 0Q26-20 66 2 30 10 0 0Z"/>`).join('')}`;
+
+const turtle = `<path fill="#7fb069" d="M22 66Q4 74 6 90 24 90 38 78ZM78 74Q88 96 104 96 104 80 92 68ZM26 50Q10 38 14 28 32 30 44 44Z"/><path fill="#7fb069" d="M92 52Q100 34 114 40 122 48 114 58 104 66 92 64Z"/>
+  <path fill="#c98d4f" d="M20 64Q24 32 58 32T98 62Q90 82 58 82T20 64Z"/><path stroke-width="2.4" d="M44 46L58 40 74 46 72 62 58 68 44 62ZM44 46L32 40M74 46l12-6M72 62l16 8M58 68v13M44 62l-14 8"/>${dot(108, 48, 2.6)}<path stroke-width="2" d="M112 55q4 0 5-3"/>`;
+
+const cloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="none" fill="#fffaf0" opacity=".9"><path d="M0 30Q-2 10 20 12 26-8 50-4 72-14 84 6 108 2 108 22 122 22 120 34H8Q0 36 0 30Z"/></g>`;
+
+const smallPirateBoat = `${place(lanun('sly'), 716, 446, 128)}
+  <path stroke-width="6" d="M862 456V572"/><path fill="${INK}" d="M866 458Q890 450 906 460 922 468 934 460V506Q920 514 904 506 888 498 866 506Z"/><circle fill="#fff" cx="900" cy="480" r="9" stroke="none"/><path fill="#fff" stroke="none" d="M895 486h10v7h-10Z"/>${dot(896.5, 480, 2.3)}${dot(903.5, 480, 2.3)}
+  <path fill="#5b3015" d="M690 552Q780 574 892 548 886 598 846 612H746Q704 604 690 552Z"/><path stroke="#8a4b21" stroke-width="3" d="M706 574Q790 592 878 570"/><path stroke-width="8" d="M838 566L914 618"/><path stroke="#c98d4f" stroke-width="4" d="M838 566L914 618"/>`;
+
+/* ---------------------------------------------------------------- scenes */
+const title = `
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0cb"/><stop offset=".62" stop-color="#ffc483"/></linearGradient></defs>
+  <rect width="1000" height="680" fill="url(#sky)" stroke="none"/>
+  <circle cx="650" cy="340" r="176" fill="#fff3d2" stroke="none" opacity=".45"/><circle cx="650" cy="340" r="128" fill="#fffbea" stroke="none"/>
+  ${cloud(836, 60, 1.1)}${cloud(694, 128, .8)}${cloud(240, 196, .62)}
+  <path fill="#3aa6a8" stroke="none" d="M0 410H1000V680H0Z"/><path stroke="#ffe3b0" stroke-width="5" d="M560 426H742M590 442H716M540 460H760M620 478H690"/>
+  <path fill="#e9cc8c" d="M-10 520Q160 540 340 506 380 500 392 512 330 560 190 566T-10 560Z"/><path fill="#6aa35c" d="M-10 482Q60 452 180 456T352 506Q200 546-10 526Z"/>
+  ${palm(28, 480, 150, -26)}${at(palace, 0, 9)}
+  <path fill="#18858f" stroke="none" d="M0 556Q120 540 250 552T520 540 780 552 1000 536V680H0Z"/>
+  ${ship}
+  <path fill="#127480" stroke="none" d="M0 584Q90 566 180 580T380 574 560 582 760 572 1000 584V680H0Z"/>
+  ${smallPirateBoat}
+  <path fill="#0f5c66" stroke="none" d="M0 622Q90 604 190 618T420 610 640 620 840 608 1000 620V680H0Z"/>
+  ${crest(600, 120, '#8fd4d2', 4)}${crest(640, 150, '#3f97a0', 4, 30)}${crest(664, 130, '#2b7f89', 4)}
+  ${place(turtle, 26, 566, 104)}
+  <g font-family="'Baloo 2'" font-weight="800"><text x="37" y="105" font-size="86" letter-spacing="-1.5" fill="${INK}" stroke="${INK}" stroke-width="16">Utusan Melaka</text><text x="37" y="105" font-size="86" letter-spacing="-1.5" fill="#fff8ea" stroke="#fff8ea" stroke-width="8">Utusan Melaka</text><text x="37" y="105" font-size="86" letter-spacing="-1.5" fill="#8c2433" stroke="none">Utusan Melaka</text></g>
+  <text x="42" y="154" font-size="25" font-family="'Baloo 2'" font-weight="700" fill="${INK}" stroke="none">A cryptography game with RSA, DES and MD5</text>`;
+
+// Songket cloth: rows of small woven flowers.
+const back = `<rect width="1000" height="680" fill="#0f5c66" stroke="none"/><g stroke="none">${times(9, row => times(12, i => {
+  const x = i * 96 + (row % 2) * 48 - 20, y = row * 84 + 4;
+  return `<path fill="#14697400" stroke="#136570" stroke-width="2.5" d="M${x} ${y - 42}L${x + 48} ${y} ${x} ${y + 42} ${x - 48} ${y}Z"/><path fill="#166f7b" d="M${x} ${y - 15}l6 9 9 6-9 6-6 9-6-9-9-6 9-6Z"/>${dot(x, y, 3.4, '#0f5c66')}`;
+}))}</g>`;
+
+const hibiscus = (x, y, s, turn = 0) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(${turn})"><g fill="#e4485b" stroke-width="2">${times(5, i => `<path transform="rotate(${i * 72})" d="M0 0Q-16-12-10-25 0-34 10-25 16-12 0 0Z"/>`)}</g><path stroke="#fff1c4" stroke-width="4" d="M0 0L15 15"/>${dot(16, 16, 4, GOLD)}${dot(0, 0, 4, '#8c2433')}</g>`;
+const endingGood = `<path fill="#ffd08a" stroke="none" d="M0 0H330V250H0Z"/>${times(12, i => `<path fill="#ffe2ae" stroke="none" d="M165 130L${165 + 420 * Math.cos(i * Math.PI / 6)} ${130 + 420 * Math.sin(i * Math.PI / 6)} ${165 + 420 * Math.cos(i * Math.PI / 6 + .26)} ${130 + 420 * Math.sin(i * Math.PI / 6 + .26)}Z"/>`)}
+  <path fill="#2a9aa0" d="M-5 178H335V255H-5Z"/>${boat(34, 178, .72)}${boat(88, 172, .52)}${boat(296, 178, .72)}${boat(244, 172, .52)}
+  ${place(bendahara('happy'), 72, 24, 186)}<path fill="#127480" d="M-5 214Q20 200 46 212T98 212 150 212 202 212 254 212 306 212 340 208V255H-5Z"/><path stroke="#8fd4d2" stroke-width="4" d="M12 230q14-10 28 0t28 0 28 0M206 236q14-10 28 0t28 0 28 0"/>
+  ${hibiscus(48, 58, 1.05, -12)}${hibiscus(284, 62, 1.25, 16)}${hibiscus(300, 122, .7, 40)}${hibiscus(30, 116, .7, 60)}`;
+const jam = [[210, 120, .7], [262, 112, .7], [306, 124, .72], [232, 150, .8], [286, 148, .82], [204, 178, .86], [256, 180, .9], [310, 178, .86], [226, 212, 1], [284, 214, 1]];
+const endingBad = `<path fill="#93a7b0" stroke="none" d="M0 0H330V250H0Z"/><path fill="#7b9099" stroke="none" d="M0 0H330V34Q300 52 262 38 226 58 190 38 150 56 112 38 70 58 36 38 14 46 0 38Z"/><path stroke="#76909b" stroke-width="4" d="${times(24, i => `M${(i * 67) % 330} ${50 + (i * 41) % 180}l-7 18`)}"/>
+  <path fill="#4b8791" stroke="none" d="M0 128H330V250H0Z"/><path fill="#3d7d88" stroke="none" d="M0 170H330V250H0Z"/>${place(bendahara('sad'), 4, 36, 186)}<path fill="#f7d44c" d="M176 40l-16 32h13l-9 30 28-40h-14l12-22Z"/>
+  ${jam.map(([x, y, s], i) => boat(x, y, s, i % 3 ? '#fffaf0' : '#f3dfb4')).join('')}<path fill="#2c6570" d="M-5 222Q30 210 66 221T138 221 210 224 282 224 340 220V255H-5Z"/>`;
+
+const icon = `<rect x="4" y="4" width="112" height="112" rx="26" fill="#0f5c66"/>${at(boat(0, 0, 1), 58, 76, 1.42)}`;
+
+const ART = {
+  title: () => wrap(1000, 680, title),
+  back: () => wrap(1000, 680, back),
+  hero: () => wrap(120, 120, bendahara('happy')),
+  villain: () => wrap(120, 120, lanun('sly')),
+  villain_caught: () => wrap(120, 120, lanun('caught')),
+  pack: () => wrap(120, 120, tube),
+  lock_open: () => wrap(120, 120, chest(true)),
+  lock_closed: () => wrap(120, 120, chest(false)),
+  tool_back: () => wrap(TOOL, TOOL, scroll),
+  tool_move: () => wrap(TOOL, TOOL, quill),
+  tool_front: () => wrap(TOOL, TOOL, inkPot),
+  seal: () => wrap(120, 120, seal),
+  level: () => wrap(60, 60, wave),
+  ending_good: () => wrap(330, 250, endingGood),
+  ending_bad: () => wrap(330, 250, endingBad),
+  icon: () => wrap(120, 120, icon),
+};
+document.body.innerHTML = SPRITES.map(s => `<div class="s" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px">${ART[s.art]()}</div>`).join('');
+</script>
+</body>
+</html>
