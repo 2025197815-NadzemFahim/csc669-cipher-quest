@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rahsia Tok Wan artwork</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:transparent}
+.s{position:absolute;overflow:hidden}
+.s svg{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<!--
+Every drawing in the game, as SVG shapes. make_art.py fills in SPRITES (which drawing,
+where, how big), opens this page in Chrome and saves each drawing as a PNG.
+To change a drawing: edit its shapes here, then run  python assets/source/make_art.py
+-->
+<script>
+const SPRITES = /*SPRITES*/[];
+const INK = '#1d1613';
+const pen = 'stroke="#1d1613" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"';
+const wrap = (w, h, shapes) => `<svg viewBox="0 0 ${w} ${h}"><g ${pen}>${shapes}</g></svg>`;
+// Put a 120 x 120 drawing inside a bigger scene.
+const place = (shapes, x, y, size) => `<g transform="translate(${x} ${y}) scale(${size / 120})">${shapes}</g>`;
+const dot = (x, y, r, fill = INK) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="none"/>`;
+
+/* ------------------------------------------------------------ characters */
+const SKIN = '#d9a273', SKIN2 = '#dba67c';
+
+function tokWan(mood) {
+  const sad = mood === 'sad';
+  const brows = sad
+    ? '<path fill="#fff" stroke-width="1.8" d="M41 47q5-8 14-8-2 5-14 8ZM79 47q-5-8-14-8 2 5 14 8Z"/>'
+    : '<path fill="#fff" stroke-width="1.8" d="M40 44q7-8 16-3-8 0-16 3ZM80 44q-7-8-16-3 8 0 16 3Z"/>';
+  const mouth = sad ? '<path d="M52 80q8-6 16 0"/>' : '<path fill="#8c2f2a" d="M51 75q9 10 18 0Z"/>';
+  const tears = sad ? '<path fill="#8fd0f0" stroke-width="1.8" d="M42 66q-5 8 0 11 5-3 0-11ZM78 66q-5 8 0 11 5-3 0-11Z"/>' : '';
+  const cheeks = `<ellipse cx="41" cy="66" rx="5" ry="3.5" fill="#e58d63" stroke="none" opacity=".7"/><ellipse cx="79" cy="66" rx="5" ry="3.5" fill="#e58d63" stroke="none" opacity=".7"/>`;
+  return `<path fill="#2f6b3a" d="M6 121Q10 91 44 86H76Q110 91 114 121Z"/>
+    <path fill="#c68c5f" d="M50 74h20v13q-10 9-20 0Z"/><path fill="#26582f" d="M46 86q14 14 28 0l4 5q-18 18-36 0Z"/>${dot(60, 106, 2, '#f4b942')}${dot(60, 114, 2, '#f4b942')}
+    <ellipse fill="${SKIN}" cx="34" cy="57" rx="5" ry="7"/><ellipse fill="${SKIN}" cx="86" cy="57" rx="5" ry="7"/>
+    <ellipse fill="${SKIN}" cx="60" cy="54" rx="26" ry="30"/>
+    <path fill="#fff" d="M34 41Q33 14 60 14T86 41Q60 31 34 41Z"/><path stroke="#cfc7bc" d="M37 35Q60 25 83 35"/>
+    ${brows}${dot(50, 55, 2.8)}${dot(70, 55, 2.8)}${cheeks}
+    <circle cx="50" cy="55" r="9"/><circle cx="70" cy="55" r="9"/><path d="M59 54q1-1 2 0M41 54l-6-2M79 54l6-2"/>
+    <path stroke-width="2" d="M60 60q-4 6 1 7"/>${mouth}
+    <path fill="#fff" d="M43 73q8-9 17-3 9-6 17 3-9 4-17-1-8 5-17 1Z"/>
+    <path fill="#fff" d="M53 84q7 4 14 0-1 10-7 12-6-2-7-12Z"/>${tears}`;
+}
+
+function bawang(mood) {
+  const caught = mood === 'caught';
+  const eyes = caught
+    ? `<circle cx="50" cy="55" r="5.5" fill="#fff" stroke-width="1.8"/><circle cx="70" cy="55" r="5.5" fill="#fff" stroke-width="1.8"/>${dot(50, 55, 2.2)}${dot(70, 55, 2.2)}`
+    : `${dot(52, 56, 2.9)}${dot(72, 56, 2.9)}<path stroke-width="3" d="M43 50l13 3M77 50l-13 3"/>`;
+  const brows = caught ? '<path stroke-width="3" d="M42 41q7-6 13-3M78 41q-7-6-13-3"/>' : '<path stroke-width="3.2" d="M41 40l14 5M79 40l-14 5"/>';
+  const mouth = caught ? '<ellipse cx="60" cy="74" rx="5" ry="6" fill="#8c2f2a"/>' : '<path fill="#d2374c" d="M47 69q14 6 26-5-4 14-15 13-8-1-11-8Z"/>';
+  const extra = caught ? '<path fill="#8fd0f0" stroke-width="1.8" d="M90 30q-7 11 0 15 7-4 0-15ZM28 34q-5 8 0 11 5-3 0-11Z"/>' : dot(74, 74, 1.6);
+  return `<path fill="#6f2c61" d="M6 121Q10 92 44 86H76Q110 92 114 121Z"/>
+    <path fill="#8c3b7a" d="M60 10C24 10 21 48 25 78 19 100 32 116 60 116S101 100 95 78C99 48 96 10 60 10Z"/>
+    <path stroke="#a9569a" d="M34 46Q34 21 58 18"/>
+    <ellipse fill="${SKIN2}" cx="60" cy="54" rx="24" ry="27"/>
+    <path fill="#a14a8e" stroke-width="2" d="M36 50Q36 25 60 25T84 50Q76 32 60 32T36 50Z"/>
+    ${eyes}${brows}<path stroke-width="2.6" d="M40 50q10-6 19 2 1 13-9 13-11 0-12-12l-5-6ZM80 50q-10-6-19 2-1 13 9 13 11 0 12-12l5-6Z"/>
+    <path stroke-width="2" d="M60 60q-4 5 1 6"/>${mouth}${extra}
+    <path fill="#8c3b7a" d="M36 62Q60 98 84 62L95 94Q60 122 25 94Z"/><path stroke="#a9569a" d="M40 80Q60 102 82 78"/>
+    <path fill="#f3c6da" stroke-width="2" d="M60 92q-12 6-9 15 3 6 9 6t9-6q3-9-9-15Z"/><path stroke-width="1.6" d="M60 92q-5 9-2 20M60 92q5 9 2 20M60 92q-2-5-5-6M60 92q2-5 5-6"/>`;
+}
+
+/* --------------------------------------------------------------- objects */
+const lock = open => `
+  ${open ? '<g transform="rotate(-24 80 50) translate(0 -6)">' : '<g>'}<path stroke-width="13" d="M38 56V38a22 22 0 0 1 44 0v18"/><path stroke="#d5d0c7" stroke-width="7.5" d="M38 56V38a22 22 0 0 1 44 0v18"/></g>
+  <rect fill="#f4b942" x="20" y="52" width="80" height="58" rx="10"/><path fill="#d9981b" stroke="none" d="M21.5 94h77v6q0 8-8 8h-61q-8 0-8-8Z"/>
+  <path stroke="#ffe09a" stroke-width="4" d="M30 61h34"/><circle fill="${INK}" cx="60" cy="75" r="7"/><path stroke-width="7" d="M60 78v14"/>`;
+
+const tiffin = `<path stroke-width="7" d="M20 40V108M100 40V108M20 40Q20 9 60 9T100 40"/><path stroke="#d5d0c7" stroke-width="3" d="M20 40V106M100 40V106M20 40Q20 9 60 9T100 40"/>
+  <rect fill="#1d1613" x="46" y="4" width="28" height="9" rx="4"/>
+  <path fill="#d5d0c7" d="M28 36Q60 17 92 36Z"/>
+  <rect fill="#c9430b" x="25" y="36" width="70" height="23" rx="5"/><rect fill="#1f55e0" x="25" y="60" width="70" height="23" rx="5"/><rect fill="#7a2bb8" x="25" y="84" width="70" height="24" rx="5"/>
+  <path stroke="#fff" stroke-width="3" opacity=".55" d="M32 43h22M32 67h22M32 91h22"/><path stroke-width="4" d="M18 109H102"/>`;
+
+const spoon = `<g transform="rotate(42 60 60)"><path fill="#d5d0c7" d="M55 58h10v50q-5 8-10 0Z"/><ellipse fill="#ece8e1" cx="60" cy="36" rx="21" ry="28"/>
+  <ellipse fill="#c8281e" cx="60" cy="37" rx="15" ry="20"/><path stroke="#ff8a6b" stroke-width="3" d="M53 27q3-6 9-6"/>${dot(56, 42, 2, '#ffd98a')}${dot(65, 36, 2, '#ffd98a')}${dot(60, 50, 1.8, '#ffd98a')}</g>
+  <path d="M20 42q-6-8 0-15t0-15M36 26q-6-7 0-13"/>`;
+
+const chilli = (x, y, r, s = 1, c = '#d9341f') => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path fill="${c}" d="M0 0q9-5 16 1 14 10 36 6-14 14-34 8Q2 11 0 0Z"/><path stroke="#2f6b3a" stroke-width="4" d="M1 2q-7-2-9-8"/></g>`;
+
+// The mortar comes in three layers so the pestle can move between the back and the front.
+const BOWL = 270;
+const bowlBack = `<ellipse fill="#575a52" cx="135" cy="122" rx="94" ry="28"/><ellipse fill="#b3261e" stroke-width="2" cx="135" cy="128" rx="78" ry="19"/>
+  ${chilli(62, 108, -18, .95)}${chilli(150, 100, 12, .95, '#c8281e')}${chilli(88, 122, 8, .8, '#e04a2c')}`;
+const pestle = `<g transform="rotate(27 135 140)"><path fill="#c98d4f" d="M119-2q16-14 32 0l5 144q-21 22-42 0Z"/><path fill="#a86f35" stroke="none" d="M143-5q8 2 7 6l5 140q-6 7-13 8Z"/><path stroke="#e3b27a" stroke-width="4" d="M126 10l-2 90"/><path fill="#c8281e" stroke="none" d="M114 128h41l1 14q-21 21-42 0Z"/><path d="M119-2q16-14 32 0l5 144q-21 22-42 0Z"/></g>`;
+const bowlFront = `<path fill="#74776d" d="M92 228H178L190 256H80Z"/><path fill="#8f9189" d="M41 122Q42 218 104 236H166Q228 218 229 122A94 28 0 0 1 41 122Z"/>
+  <path fill="#767970" stroke="none" d="M227 132Q222 214 166 234.5H148Q206 210 212 142Z"/>
+  <path fill="#b0b2a9" d="M41 122A94 28 0 0 0 229 122V132A94 28 0 0 1 41 132Z"/>
+  ${[[70, 178], [92, 206], [118, 184], [140, 214], [170, 190], [84, 158], [156, 166], [190, 164], [128, 160]].map(([x, y]) => `<path stroke="#6a6d64" stroke-width="3" d="M${x} ${y}l5 2"/>`).join('')}`;
+
+const pot = `<path fill="#4c4f49" d="M8 46H112Q112 104 84 106H36Q8 104 8 46Z"/><path fill="#6b6f67" d="M2 38H118V50H2Z"/><ellipse fill="#b3261e" cx="60" cy="38" rx="50" ry="8"/><path stroke="#fff" stroke-width="4" d="M36 24q-8-9 0-17t0-15M60 22q-8-9 0-17t0-15M84 24q-8-9 0-17t0-15"/><path stroke="#8b8f86" stroke-width="4" d="M20 60q3 26 14 34"/>`;
+
+const jar = (x, colour, lid) => `<path fill="${colour}" d="M${x} 340h34v32h-34Z"/><path fill="${lid}" d="M${x - 3} 330h40v11h-40Z"/><path stroke="#fff" stroke-width="3" opacity=".6" d="M${x + 7} 348v14"/>`;
+
+const cat = `<path fill="#e8892b" d="M30 112Q20 60 58 54 92 58 90 112Z"/><path stroke-width="9" d="M88 106q24 4 20-22"/><path stroke="#e8892b" stroke-width="5" d="M88 106q24 4 20-22"/>
+  <path fill="#e8892b" d="M34 42L32 14 48 26H70L86 14 84 42Q84 64 59 64T34 42Z"/><path fill="#fff" stroke="none" d="M46 112Q44 78 60 76T74 112Z"/><path stroke-width="3" d="M46 42q4 4 8 0M64 42q4 4 8 0M59 47v3M59 50q-4 5-8 2M59 50q4 5 8 2"/><path stroke="#b8611a" stroke-width="3" d="M54 22v8M60 21v9M66 22v8"/>`;
+
+/* ---------------------------------------------------------------- scenes */
+const palmLeaf = (x, y, r, s = 1, c = '#2f6b3a') => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path fill="${c}" d="M0 0Q40-58 128-46 164-26 150 4 74 30 0 0Z"/><path stroke="#8fc07a" stroke-width="3" d="M4 0Q70-22 144-14"/><path stroke="#24552d" stroke-width="2" d="M40-14l10-24M66-20l12-24M92-22l14-20M46-10l16 20M74-14l18 20M102-16l18 14"/></g>`;
+
+const title = `
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffedc2"/><stop offset="1" stop-color="#ffc56e"/></linearGradient></defs>
+  <rect width="1000" height="680" fill="url(#sky)" stroke="none"/>
+  <circle cx="800" cy="150" r="122" fill="#fff4d6" stroke="none" opacity=".5"/><circle cx="800" cy="150" r="84" fill="#fff8e6" stroke="none"/>
+  <path fill="#c4d58a" stroke="none" d="M0 410Q160 312 340 380T700 352 1000 372V680H0Z"/>
+  <path fill="#86b35f" stroke="none" d="M0 470Q220 392 470 452T1000 420V680H0Z"/>
+  <path fill="#4d8a45" stroke="none" d="M0 556Q300 536 560 556T1000 540V680H0Z"/>
+  <path fill="#dcae6c" stroke="none" d="M520 680Q600 610 760 590T1000 560V606Q880 620 800 680Z"/>
+  ${place(bawang('sly'), 588, 396, 128)}
+  <path fill="#8fae5c" d="M664 580Q676 450 668 338H700Q702 460 716 580Z"/><path stroke="#6f8d45" stroke-width="3" d="M672 420h26M674 470h28M674 520h32"/>
+  ${palmLeaf(684, 346, -168, .95, '#3a7d46')}${palmLeaf(684, 346, -128, 1, '#2f6b3a')}${palmLeaf(684, 346, -82, .95, '#3a7d46')}${palmLeaf(684, 346, -36, 1, '#2f6b3a')}${palmLeaf(684, 346, 12, .95, '#3a7d46')}
+  <path fill="#8a5a33" d="M84 296h18V600H84ZM556 296h18V600H556Z"/>
+  <path fill="#fff3da" d="M102 300H556V470H102Z"/><path fill="#a8703f" d="M112 372H312V380H112Z"/>
+  ${jar(126, '#7a4a2a', '#f4b942')}${jar(174, '#c8281e', '#fff')}${jar(222, '#f7f3ea', '#1f55e0')}${jar(268, '#e8a13a', '#2f6b3a')}
+  <path stroke-width="3" d="M516 312v26"/><path fill="#f2c230" d="M516 336q-30 8-30 46 10 4 16-4 2 18 14 18 12 0 14-18 6 8 16 4 0-38-30-46Z"/><path stroke-width="2" d="M516 338q-14 16-14 40M516 338q14 16 14 40"/>
+  ${place(tokWan('happy'), 322, 318, 166)}
+  ${place(pot, 112, 396, 84)}
+  <g transform="translate(196 366) scale(.42)">${bowlBack}${pestle}${bowlFront}</g>
+  <path fill="#a8703f" d="M66 478H592V606H66Z"/><path fill="#c58a4e" d="M52 464H606V486H52Z"/>
+  <path stroke="#7d4f28" stroke-width="3" d="M170 490V604M276 490V604M382 490V604M488 490V604"/>
+  <path fill="#24352d" d="M404 504H556V584H404Z"/><g fill="#fff" stroke="none" font-family="'Baloo 2'" font-weight="700" text-anchor="middle"><text x="480" y="538" font-size="27">Sambal</text><text x="480" y="568" font-size="24" fill="#f4b942">RM5</text></g>
+  ${chilli(124, 540, -14, 1.5)}${chilli(196, 556, 10, 1.5, '#c8281e')}
+  ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<path fill="${i % 2 ? '#fff8ea' : '#c8281e'}" d="M${40 + i * 64.5} 244H${40 + (i + 1) * 64.5}V304q-32 30-64.5 0Z"/>`).join('')}
+  <path fill="#8a5a33" d="M34 232H626V250H34Z"/>
+  <path fill="#7d4f28" d="M196 192H462V236H196Z"/><path stroke="#a8703f" stroke-width="3" d="M206 202H452"/><text x="329" y="225" font-size="29" font-family="'Baloo 2'" font-weight="800" text-anchor="middle" fill="#fff3da" stroke="none">WARUNG TOK WAN</text>
+  <path fill="#3a7d46" d="M574 588Q560 560 584 548 586 520 616 524 640 500 662 522 690 514 696 542 724 546 716 588Z"/><path stroke="#2f6b3a" d="M600 556q8-12 18-8M640 546q10-12 20-6M674 562q8-10 16-6M626 572q8-8 16-4"/>
+  ${place(cat, 20, 562, 104)}
+  <g font-family="'Baloo 2'" font-weight="800"><text x="37" y="105" font-size="86" letter-spacing="-1.5" fill="${INK}" stroke="${INK}" stroke-width="16">Rahsia Tok Wan</text><text x="37" y="105" font-size="86" letter-spacing="-1.5" fill="#fff8ea" stroke="#fff8ea" stroke-width="8">Rahsia Tok Wan</text><text x="37" y="105" font-size="86" letter-spacing="-1.5" fill="#c8281e" stroke="none">Rahsia Tok Wan</text></g>
+  <text x="42" y="154" font-size="25" font-family="'Baloo 2'" font-weight="700" fill="${INK}" stroke="none">A cryptography game with RSA, DES and MD5</text>`;
+
+const leaf = `<rect width="1000" height="680" fill="#1f5a35" stroke="none"/>
+  ${Array.from({ length: 30 }, (_, i) => { const x = -200 + i * 44, y = 800 - i * 31; return `<path stroke="${i % 2 ? '#22603a' : '#1c5432'}" stroke-width="${i % 2 ? 3 : 9}" d="M${x} ${y}Q${x + 6} ${y - 260} ${x - 90} ${y - 620}M${x} ${y}Q${x + 220} ${y + 26} ${x + 560} ${y + 250}"/>`; }).join('')}
+  <path stroke="#2d7048" stroke-width="13" d="M-200 800L1120-130"/>`;
+
+const heart = (x, y, s) => `<path fill="#e4485b" stroke-width="2" transform="translate(${x} ${y}) scale(${s})" d="M0 14Q-20 0-12-12-4-18 0-8 4-18 12-12 20 0 0 14Z"/>`;
+const plate = `<ellipse fill="#fff" cx="165" cy="222" rx="96" ry="22"/><ellipse stroke="#cfc7bc" stroke-width="2" cx="165" cy="220" rx="78" ry="15"/><path fill="#fffaf0" d="M116 218Q120 176 158 178T200 218Q158 230 116 218Z"/><path fill="#c8281e" d="M172 214Q178 188 202 192T228 216Q200 228 172 214Z"/>${dot(196, 206, 2.4, '#ffd98a')}${dot(208, 212, 2.4, '#ffd98a')}<path fill="#fff" d="M102 214q4-18 20-14 14 6 8 18-16 6-28-4Z"/>${dot(116, 209, 5, '#f4b942')}`;
+const endingGood = `<path fill="#ffd98a" stroke="none" d="M0 0H330V250H0Z"/>${Array.from({ length: 12 }, (_, i) => `<path fill="#ffe7b3" stroke="none" d="M165 130L${165 + 420 * Math.cos(i * Math.PI / 6)} ${130 + 420 * Math.sin(i * Math.PI / 6)} ${165 + 420 * Math.cos(i * Math.PI / 6 + .26)} ${130 + 420 * Math.sin(i * Math.PI / 6 + .26)}Z"/>`).join('')}
+  ${place(tokWan('happy'), 72, 22, 186)}${plate}${heart(52, 62, 1.3)}${heart(282, 78, 1.6)}${heart(292, 164, 1)}${heart(34, 150, 1)}`;
+const salt = `<path fill="#cfe4f2" d="M226 124h64l10 92h-84Z"/><path fill="#8b9aa6" d="M224 104q34-24 68 0v22h-68Z"/>${dot(246, 108, 2.6)}${dot(258, 103, 2.6)}${dot(270, 108, 2.6)}<text x="258" y="182" font-size="19" font-family="'Baloo 2'" font-weight="800" text-anchor="middle" fill="${INK}" stroke="none">GARAM</text>`;
+const endingBad = `<path fill="#a9bccb" stroke="none" d="M0 0H330V250H0Z"/><path stroke="#8ba3b6" stroke-width="4" d="${Array.from({ length: 26 }, (_, i) => `M${(i * 67) % 330} ${(i * 41) % 230}l-7 18`).join('')}"/>
+  ${place(tokWan('sad'), 14, 34, 186)}<path fill="#7f95a6" stroke="none" d="M0 218H330V250H0Z"/>${salt}<g fill="#fff" stroke-width="1.6"><path d="M150 236q26-26 58 0Z"/></g>`;
+
+const icon = `<rect x="4" y="4" width="112" height="112" rx="26" fill="#1f5a35"/>${place(tiffin, 17, 15, 88)}`;
+
+const ART = {
+  title: () => wrap(1000, 680, title),
+  back: () => wrap(1000, 680, leaf),
+  hero: () => wrap(120, 120, tokWan('happy')),
+  villain: () => wrap(120, 120, bawang('sly')),
+  villain_caught: () => wrap(120, 120, bawang('caught')),
+  pack: () => wrap(120, 120, tiffin),
+  lock_open: () => wrap(120, 120, lock(true)),
+  lock_closed: () => wrap(120, 120, lock(false)),
+  tool_back: () => wrap(BOWL, BOWL, bowlBack),
+  tool_move: () => wrap(BOWL, BOWL, pestle),
+  tool_front: () => wrap(BOWL, BOWL, bowlFront),
+  seal: () => wrap(120, 120, spoon),
+  ending_good: () => wrap(330, 250, endingGood),
+  ending_bad: () => wrap(330, 250, endingBad),
+  icon: () => wrap(120, 120, icon),
+  level: () => wrap(60, 60, chilli(9, 14, 24, 1.02)),
+};
+document.body.innerHTML = SPRITES.map(s => `<div class="s" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px">${ART[s.art]()}</div>`).join('');
+</script>
+</body>
+</html>

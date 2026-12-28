@@ -1,3 +1,4 @@
 # Keep line endings consistent between Windows and Mac/Linux laptops
 * text=auto
 *.pdf binary
+*.png binary
